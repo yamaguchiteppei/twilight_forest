@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data/firerose0.png">
+<title>Twilight Forest</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         gap: 14px; padding: 12px; background: #1d1420; color: #f3e4d2; font-family: system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  #stage { position: relative; width: min(100%, 980px, calc((100vh - 130px) * 700 / 370)); min-width: 280px; aspect-ratio: 700 / 370; background: #d89747; }
+  canvas { display: block; width: 100% !important; height: 100% !important; outline: none; touch-action: none; }
+  #start { position: absolute; inset: 0; width: 100%; border: 0; background: #2b1b2e; color: inherit; font: inherit; font-size: 20px; cursor: pointer; }
+  #start:disabled { cursor: default; }
+  #start[hidden] { display: none; }
+  p { margin: 0; font-size: 14px; text-align: center; line-height: 1.7; }
+  #pad { display: none; width: 100%; max-width: 980px; justify-content: space-between; }
+  #pad div { display: flex; gap: 10px; }
+  #pad button { width: 64px; height: 64px; border: 1px solid #8a6a72; border-radius: 50%; background: #3a2740; color: inherit; font-size: 18px;
+                touch-action: none; user-select: none; -webkit-user-select: none; }
+  @media (pointer: coarse) { #pad { display: flex; } }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="700" height="370"></canvas>
+  <button id="start" disabled>読み込み中…</button>
+</div>
+<div id="pad">
+  <div><button data-code="ArrowLeft" aria-label="左">←</button><button data-code="ArrowRight" aria-label="右">→</button></div>
+  <div><button data-code="KeyA" aria-label="攻撃">A</button><button data-code="Space" aria-label="ジャンプ">↑</button></div>
+</div>
+<p>← → 移動　／　スペース・↑ ジャンプ　／　A 攻撃（長押しでチャージ）　／　P ポーズ</p>
+
+<script src="lib/processing.min.js"></script>
+<script src="files.js"></script>
+<script src="web.js"></script>
+</body>
+</html>
